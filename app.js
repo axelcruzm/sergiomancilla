@@ -5,8 +5,34 @@ let current=1,period='7';
 const docs=[{name:'Trayectoria y familia',file:'trayectoria-y-familia.pdf',text:'Ficha de trayectoria y diferenciación de personas.'},{name:'Pozo Artesanos',file:'pozo-artesanos.pdf',text:'Ficha de antecedentes y atribuciones.'},{name:'Patrimonio de Naucalpan',file:'patrimonio-naucalpan.pdf',text:'Ficha del patrimonio y sus referencias.'}];
 const metrics7=[{name:'Pozo Artesanos',open:79,total:240},{name:'Cerro de Moctezuma',open:92,total:340},{name:'Trayectoria',open:23,total:160}];
 let coverNavTimer=0;
+
+/* V04.7: measure the actual rendered slide, never crop content to hide overflow. */
+let fitRaf=0;
+function fitActiveSlide(){
+  fitRaf=0;
+  const slide=deck.querySelector('.slide.active:not(.cover-v4)');
+  if(!slide)return;
+  const wrap=slide.querySelector(':scope > .wrap');
+  if(!wrap||!deck.clientHeight||!deck.clientWidth)return;
+  const naturalH=Math.max(wrap.offsetHeight,wrap.scrollHeight);
+  const naturalW=Math.max(wrap.offsetWidth,wrap.scrollWidth);
+  if(!naturalH||!naturalW)return;
+  const factor=Math.min(1,(deck.clientHeight-4)/naturalH,(deck.clientWidth-4)/naturalW);
+  wrap.style.setProperty('--slide-fit',String(Math.max(.01,factor)));
+  deck.scrollTop=0;deck.scrollLeft=0;
+}
+function scheduleSlideFit(){if(!fitRaf)fitRaf=requestAnimationFrame(fitActiveSlide)}
+if('ResizeObserver' in window){
+ const slideFitObserver=new ResizeObserver(scheduleSlideFit);
+ slideFitObserver.observe(deck);
+ slides.forEach(s=>{const w=s.querySelector(':scope > .wrap');if(w)slideFitObserver.observe(w)});
+}
+window.addEventListener('resize',scheduleSlideFit);
+document.addEventListener('fullscreenchange',scheduleSlideFit);
+if(document.fonts){document.fonts.ready.then(scheduleSlideFit);document.fonts.addEventListener?.('loadingdone',scheduleSlideFit)}
+
 function go(n){n=Math.max(1,Math.min(10,Number(n)||1));const hash='#'+num(n);if(modal.open)modal.close();if(coverNavTimer){clearTimeout(coverNavTimer);coverNavTimer=0;slides[0].classList.remove('is-leaving')}const advance=()=>{coverNavTimer=0;slides[0].classList.remove('is-leaving');if(location.hash!==hash)location.hash=hash;else render(n)};if(current===1&&n!==1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){slides[0].classList.add('is-leaving');coverNavTimer=setTimeout(advance,190)}else advance()}
-function render(n){if(coverNavTimer){clearTimeout(coverNavTimer);coverNavTimer=0}slides[0].classList.remove('is-leaving');current=n;slides.forEach((s,i)=>{const active=i===n-1;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));});document.body.classList.toggle('on-cover',n===1);$('#counter').textContent=num(n)+' / 10';$('#slide-title').textContent=slides[n-1].dataset.title;$('#progress').style.width=(n*10)+'%';$('.progress').setAttribute('aria-valuenow',n);$('#prev').disabled=n===1;$('#next').textContent=n===10?'Volver a portada':'Siguiente';deck.scrollTop=0;if(n===4)playPreview();else $('#reel-preview').pause()}
+function render(n){if(coverNavTimer){clearTimeout(coverNavTimer);coverNavTimer=0}slides[0].classList.remove('is-leaving');current=n;slides.forEach((s,i)=>{const active=i===n-1;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active));});document.body.classList.toggle('on-cover',n===1);$('#counter').textContent=num(n)+' / 10';$('#slide-title').textContent=slides[n-1].dataset.title;$('#progress').style.width=(n*10)+'%';$('.progress').setAttribute('aria-valuenow',n);$('#prev').disabled=n===1;$('#next').textContent=n===10?'Volver a portada':'Siguiente';deck.scrollTop=0;fitActiveSlide();scheduleSlideFit();if(n===4)playPreview();else $('#reel-preview').pause()}
 function fromHash(){const n=Number(location.hash.slice(1));render(n>=1&&n<=10&&Number.isInteger(n)?n:1)}
 function show(title,html){body.innerHTML='<h2>'+esc(title)+'</h2>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function index(){show('Índice de la presentación','<div class="index-list">'+slides.map((s,i)=>'<button data-go="'+(i+1)+'"><b>'+num(i+1)+'</b>'+esc(s.dataset.title)+'</button>').join('')+'</div>')}
