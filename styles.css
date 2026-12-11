@@ -1062,3 +1062,6 @@ body.on-cover #deck{overflow:hidden}
 
 /* V04.5 — Sergio stays in the foreground, unaffected by the final light sweep. */
 .cover-v4 .cover-portrait-v4{z-index:7;filter:none;pointer-events:none}
+
+/* V04.6 — CTA stays above the foreground portrait. */
+.cover-v4 .cover-button-v4{z-index:8}
