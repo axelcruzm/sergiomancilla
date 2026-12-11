@@ -39,3 +39,17 @@ body.on-cover #deck{overflow:hidden}
 @media(max-width:600px){.cover-park-v4{width:100%;height:100%;mask-image:none;-webkit-mask-image:none}.cover-park-v4 img{object-position:68% center;opacity:.76}.cover-park-v4:after{background:rgba(6,30,19,.28)}.cover-towers-v4 .tower{opacity:.8}.tower-ivory{height:24%;left:4%;width:8%}.tower-yellow{height:37%;left:14%;width:10%}.tower-blue{height:50%;left:26%;width:14%}.tower-red{height:62%;left:42%;width:11%}.cover-kicker-v4{left:6%;right:6%;top:4%;font-size:12px}.cover-title-v4{font-size:clamp(43px,min(12.8cqw,11.4cqh),78px);letter-spacing:-.03em}.cover-first-v4{left:6%;top:12%}.cover-second-v4{left:12%;top:25%}.cover-sub-v4{left:7%;top:41%;width:83%;font-size:clamp(15px,4cqw,20px);line-height:1.35;text-shadow:0 1px 4px #123c28}.cover-button-v4{left:7%;top:62%;min-width:130px;min-height:43px;font-size:15px;padding:8px 15px;gap:9px}.cover-portrait-v4{width:68%;height:45%;right:-4%;bottom:0;z-index:2}.brand-logo-v3{width:76px;max-height:43px}}
 @media(max-height:520px) and (min-width:601px){.cover-kicker-v4{top:4%;font-size:12px}.cover-title-v4{font-size:clamp(42px,min(8.5cqw,19cqh),95px)}.cover-first-v4{top:13%}.cover-second-v4{top:34%}.cover-sub-v4{top:57%;font-size:clamp(14px,3.9cqh,20px)}.cover-button-v4{top:80%;min-height:32px;font-size:14px;padding:6px 15px}.cover-portrait-v4{height:95%}}
 @media(prefers-reduced-motion:reduce){.cover-v4 *{animation:none!important;transition:none!important}}
+
+/* V04.1 — encuadre Naucalli y CTA; no altera las otras pantallas. */
+@media(min-width:851px){
+  .cover-park-v4{background:#78917d;mask-image:linear-gradient(90deg,#000 0%,#000 83%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 83%,transparent 100%)}
+  .cover-park-v4 img{position:absolute;width:127%;height:127%;left:-17%;top:0;object-fit:cover;object-position:64% 32%;opacity:.94}
+  .cover-park-v4:after{background:linear-gradient(90deg,rgba(8,30,20,.38) 0%,rgba(8,30,20,.30) 40%,rgba(10,37,25,.06) 79%,rgba(10,37,25,.04) 100%)}
+  .cover-button-v4{left:auto;right:36%;top:calc(61.4% + clamp(58px,11cqh,105px));min-width:clamp(125px,10cqw,190px);min-height:clamp(37px,5.8cqh,48px);font-size:clamp(13px,1cqw,18px);gap:10px;padding:7px 19px}
+}
+@media(min-width:851px) and (max-height:520px){
+  .cover-button-v4{top:80%;min-height:32px;font-size:13px;padding:5px 15px}
+}
+@media(max-width:850px){
+  .cover-button-v4{min-width:130px;min-height:40px;font-size:15px;gap:9px;padding:7px 17px}
+}
