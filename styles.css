@@ -1053,10 +1053,12 @@ body.on-cover #deck{overflow:hidden}
 .cover-finale-v044 .finale-beam{position:absolute;display:block;top:-30%;left:-48%;width:38%;height:160%;opacity:0;transform:translateX(0) rotate(14deg);background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.035) 14%,rgba(255,255,255,.14) 33%,rgba(255,255,255,.48) 48%,rgba(255,255,255,.76) 50%,rgba(255,255,255,.48) 52%,rgba(255,255,255,.14) 67%,rgba(255,255,255,.035) 86%,transparent 100%);mix-blend-mode:screen;will-change:transform,opacity}
 .cover-v4.active .finale-beam{animation:finale-sweep-v044 1.12s cubic-bezier(.42,.05,.58,.95) 10s 1 both}
 .cover-v4.active .cover-towers-v4{animation:finale-towers-light-v044 .64s ease-in-out 10.15s 1 both}
-.cover-v4.active .cover-portrait-v4{animation:portrait-enter-v4 .5s ease-out both,finale-portrait-light-v044 .56s ease-in-out 10.62s 1 both}
+.cover-v4.active .cover-portrait-v4{animation:portrait-enter-v4 .5s ease-out both}
 @keyframes finale-sweep-v044{0%{opacity:0;transform:translateX(0) rotate(14deg)}15%{opacity:.88}45%{opacity:1}78%{opacity:.86}100%{opacity:0;transform:translateX(480%) rotate(14deg)}}
 @keyframes finale-towers-light-v044{0%,100%{filter:none}40%{filter:brightness(1.19)}}
-@keyframes finale-portrait-light-v044{0%,100%{filter:none}42%{filter:brightness(1.10)}}
 .cover-v4.active.is-leaving .cover-finale-v044{visibility:hidden}
 .cover-v4.active.is-leaving .cover-towers-v4{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.cover-finale-v044{display:none!important}.cover-v4.active .cover-towers-v4,.cover-v4.active .cover-portrait-v4{animation:none!important;filter:none!important}}
+
+/* V04.5 — Sergio stays in the foreground, unaffected by the final light sweep. */
+.cover-v4 .cover-portrait-v4{z-index:7;filter:none;pointer-events:none}
