@@ -118,17 +118,19 @@ const views=[panorama,perfiles,mc,social,sources];
 function render(){
  root.querySelectorAll('[data-comp-tab]').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===state.tab));b.tabIndex=i===state.tab?0:-1;b.classList.toggle('chosen',i===state.tab)});
  const view=root.querySelector('.comp-view');view.innerHTML=views[state.tab]();view.setAttribute('aria-label',labels[state.tab]);view.scrollTop=0;
+ root.querySelectorAll('[data-comp-step]').forEach(b=>{const next=state.tab+Number(b.dataset.compStep);b.disabled=next<0||next>=names.length;});
  const ft=document.querySelector('#slide-title');if(document.querySelector('#s02').classList.contains('active'))ft.textContent='Competencia · '+(state.tab+1)+'/5';
 }
 function select(i){state.tab=Math.max(0,Math.min(4,i));render()}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.compStep!==undefined){window.competition.step(Number(b.dataset.compStep));return}
  if(b.dataset.compTab!==undefined){select(+b.dataset.compTab);return}
  if(b.dataset.compJump!==undefined){select(+b.dataset.compJump);return}
  const k=b.dataset.compFilter;if(k&&Object.hasOwn(state,k)){state[k]=b.dataset.value;render(); const replacement=root.querySelector('[data-comp-filter="'+k+'"][data-value="'+b.dataset.value+'"]');replacement?.focus({preventScroll:true});}
 });
 root.querySelector('.comp-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();select(e.key==='Home'?0:e.key==='End'?4:(state.tab+(e.key==='ArrowRight'?1:4))%5);root.querySelector('[data-comp-tab="'+state.tab+'"]').focus()});
-window.competition={step(dir){const i=state.tab+dir;if(i<0||i>=names.length)return false;select(i);return true},activate(previous){select(previous===3?4:0)}};
+window.competition={step(dir){const i=state.tab+dir;if(i<0||i>=names.length)return false;select(i);return true},activate(previous){select(previous===1?0:state.tab)}};
 document.addEventListener('deck:render',e=>{if(e.detail.slide===2&&e.detail.previous!==2)window.competition.activate(e.detail.previous)});
 root.querySelector('.comp-tabs').innerHTML=names.map((name,i)=>'<button type="button" data-comp-tab="'+i+'" role="tab" aria-controls="comp-view" title="'+name+'"><span>0'+(i+1)+'</span><b>'+short[i]+'</b></button>').join('');
 render();
