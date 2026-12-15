@@ -25,6 +25,7 @@ function fill(key){
  modal.querySelector('.foda-description').textContent=d.description;
  modal.querySelector('.foda-action-label').textContent=d.actionLabel;
  modal.querySelector('.foda-action').textContent=d.action;
+ modal.querySelectorAll('[data-foda-photo]').forEach(figure=>{figure.hidden=figure.dataset.fodaPhoto!==key;});
  nav.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fodaDetail===key)));
 }
 function open(tile){
@@ -32,7 +33,7 @@ function open(tile){
  opener=tile;fill(tile.dataset.foda);setRect(tile);
  modal.classList.remove('is-open','is-switching');
  modal.showModal();modal.querySelector('.foda-detail-surface').scrollTop=0;
- // Ensure the initial clip matches the exact source quadrant before expanding.
+ // Ensure the initial clip matches the exact source column before expanding.
  modal.getBoundingClientRect();
  requestAnimationFrame(()=>{if(modal.open&&!closing){modal.classList.add('is-open');modal.querySelector('.foda-back').focus({preventScroll:true})}});
 }
