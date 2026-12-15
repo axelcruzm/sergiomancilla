@@ -1,0 +1,86 @@
+/* V06.0 — FODA editorial. Scoped to slide 03 and its dedicated modal. */
+#s03 .foda-tile[data-foda="F"],#foda-detail[data-foda-theme="F"]{--tile-bg:#24382c;--tile-ink:#deeadb;--tile-accent:#f3f7ef;--tile-line:#91ab97}
+#s03 .foda-tile[data-foda="O"],#foda-detail[data-foda-theme="O"]{--tile-bg:#ff885e;--tile-ink:#273a2c;--tile-accent:#1c2922;--tile-line:#8f4932}
+#s03 .foda-tile[data-foda="D"],#foda-detail[data-foda-theme="D"]{--tile-bg:#dce7d8;--tile-ink:#48604b;--tile-accent:#1c2922;--tile-line:#8fa391}
+#s03 .foda-tile[data-foda="A"],#foda-detail[data-foda-theme="A"]{--tile-bg:#a43d1b;--tile-ink:#f5f6ef;--tile-accent:#fff8ee;--tile-line:#e79e80}
+#deck #s03.active{align-items:stretch;justify-content:stretch;background:var(--ink)}
+#s03.foda-editorial{container-type:size}
+#s03 .foda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));width:100%;height:100%;min-width:0;min-height:0;gap:2px;background:var(--paper)}
+#s03 .foda-tile{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;border:0;border-radius:0;padding:0;background:var(--tile-bg);color:var(--tile-ink);text-align:center;transition:background .43s cubic-bezier(.2,.75,.2,1),color .43s cubic-bezier(.2,.75,.2,1);filter:none;cursor:pointer}
+#s03 .foda-tile:before{content:"";position:absolute;inset:10px;border:1px solid currentColor;opacity:0;transform:scale(.975);transition:opacity .35s,transform .5s;pointer-events:none}
+#s03 .foda-tile:hover,#s03 .foda-tile:focus-visible{background:var(--tile-ink);color:var(--tile-bg);filter:none}
+#s03 .foda-tile:hover:before,#s03 .foda-tile:focus-visible:before{opacity:.28;transform:scale(1)}
+#s03 .foda-tile:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+#s03 .foda-letter{font-family:var(--display);font-size:min(42vh,39vw);font-size:min(45cqh,39cqw);line-height:.83;font-weight:400;letter-spacing:-.035em;transform:translateY(-.018em);transition:transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:block}
+#s03 .foda-tile:hover .foda-letter,#s03 .foda-tile:focus-visible .foda-letter{transform:translateY(-.018em) scale(1.055)}
+#s03 .foda-open-mark{position:absolute;right:clamp(13px,2.5vw,42px);top:clamp(13px,2.1vh,30px);font-family:var(--body);font-size:clamp(24px,3vw,48px);font-weight:400;line-height:1;transition:transform .4s ease;opacity:.83}
+#s03 .foda-tile:hover .foda-open-mark,#s03 .foda-tile:focus-visible .foda-open-mark{transform:translate(4px,-4px)}
+#s03.active .foda-letter{animation:foda-letter-arrive .65s cubic-bezier(.16,1,.3,1) both}
+#s03.active .foda-tile:nth-child(2) .foda-letter{animation-delay:70ms}
+#s03.active .foda-tile:nth-child(3) .foda-letter{animation-delay:140ms}
+#s03.active .foda-tile:nth-child(4) .foda-letter{animation-delay:210ms}
+@keyframes foda-letter-arrive{from{opacity:0;transform:translateY(.35em) scale(.96)}to{opacity:1;transform:translateY(-.018em) scale(1)}}
+/* The dialog enters the browser top layer, covering header and footer as well as the stage. */
+#foda-detail{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0;background:transparent;color:var(--tile-ink);box-shadow:none;overflow:hidden;overscroll-behavior:contain}
+#foda-detail::backdrop{background:transparent;backdrop-filter:none}
+#foda-detail .foda-detail-surface{position:relative;display:flex;flex-direction:column;min-height:100%;height:100%;width:100%;overflow:auto;background:var(--tile-bg);color:var(--tile-ink);clip-path:inset(var(--foda-top,0) var(--foda-right,0) var(--foda-bottom,0) var(--foda-left,0));transition:clip-path .7s cubic-bezier(.77,0,.175,1),background .35s,color .35s;isolation:isolate;overscroll-behavior:contain}
+#foda-detail.is-open .foda-detail-surface{clip-path:inset(0 0 0 0)}
+#foda-detail .foda-watermark{position:absolute;z-index:-1;font-family:var(--display);font-size:min(113vh,77vw);line-height:.78;color:var(--tile-ink);opacity:.105;left:-.055em;bottom:-.16em;letter-spacing:-.055em;pointer-events:none;user-select:none;transform:translateX(-.07em);transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s}
+#foda-detail.is-open .foda-watermark{transform:translateX(0)}
+#foda-detail .foda-detail-header,#foda-detail .foda-detail-footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;margin:0 clamp(20px,5vw,88px);padding:clamp(15px,3vh,36px) 0}
+#foda-detail .foda-detail-header{border-bottom:1px solid var(--tile-line)}
+#foda-detail .foda-detail-header>span{font:700 clamp(10px,1vw,15px)/1.3 var(--body);letter-spacing:.11em;color:var(--tile-accent)}
+#foda-detail button{color:inherit;border-color:var(--tile-line)}
+#foda-detail button:hover{filter:none}
+#foda-detail button:focus-visible{outline:2px solid var(--tile-accent);outline-offset:4px}
+#foda-detail .foda-back{border:0;padding:6px 0;font-size:clamp(12px,1.1vw,16px);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:10px}
+#foda-detail .foda-back span{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;height:36px;width:36px;font-size:17px;transition:transform .3s,background .3s,color .3s}
+#foda-detail .foda-back:hover span{background:var(--tile-ink);color:var(--tile-bg);transform:rotate(90deg)}
+#foda-detail .foda-detail-main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,88px);padding:clamp(20px,4vh,60px) clamp(20px,5vw,88px)}
+#foda-detail .foda-detail-heading{min-width:0;align-self:center}
+#foda-detail #foda-detail-title{font-family:var(--display);font-weight:400;font-size:clamp(42px,min(7.2vw,13vh),135px);line-height:.99;letter-spacing:-.024em;color:var(--tile-ink);margin:0 0 clamp(14px,3vh,36px);overflow-wrap:normal}
+#foda-detail .foda-detail-summary{font-size:clamp(22px,min(3vw,5vh),48px);font-weight:700;letter-spacing:-.04em;line-height:1.13;max-width:24ch;color:var(--tile-accent)}
+#foda-detail .foda-detail-evidence{display:flex;flex-direction:column;gap:clamp(13px,3.5vh,42px);min-width:0}
+#foda-detail .foda-detail-evidence article{border-top:1px solid var(--tile-line);padding-top:clamp(10px,2vh,24px)}
+#foda-detail .foda-detail-evidence h3{font-size:clamp(15px,1.45vw,24px);line-height:1.2;font-weight:800;margin:0 0 8px;letter-spacing:0;text-transform:none;color:var(--tile-accent)}
+#foda-detail .foda-detail-evidence p{font-size:clamp(16px,min(1.85vw,3.15vh),30px);line-height:1.43;color:var(--tile-ink);max-width:45ch}
+#foda-detail .foda-detail-footer{border-top:1px solid var(--tile-line);align-items:center}
+#foda-detail .foda-detail-footer p{color:var(--tile-ink);font-size:clamp(11px,1.2vw,16px);line-height:1.4;max-width:810px}
+#foda-detail .foda-detail-footer p b{display:block;color:var(--tile-accent);font-weight:800;margin-bottom:3px}
+#foda-detail .foda-detail-footer p span{display:block}
+#foda-detail .foda-detail-nav{display:flex;flex:none;gap:5px}
+#foda-detail .foda-detail-nav button{width:clamp(34px,4vw,58px);height:clamp(34px,4vw,58px);font-family:var(--display);font-size:clamp(19px,2.2vw,33px);font-weight:400;padding:2px;border:1px solid var(--tile-line);border-radius:0;transition:background .2s,color .2s}
+#foda-detail .foda-detail-nav button[aria-pressed="true"],#foda-detail .foda-detail-nav button:hover{background:var(--tile-ink);color:var(--tile-bg)}
+#foda-detail .foda-detail-header,#foda-detail .foda-detail-main,#foda-detail .foda-detail-footer,#foda-detail .foda-detail-main article{opacity:0;transform:translateY(14px);transition:opacity .36s ease,transform .48s cubic-bezier(.16,1,.3,1)}
+#foda-detail.is-open .foda-detail-header,#foda-detail.is-open .foda-detail-main,#foda-detail.is-open .foda-detail-footer,#foda-detail.is-open .foda-detail-main article{opacity:1;transform:translateY(0)}
+#foda-detail.is-open .foda-detail-header{transition-delay:.22s}
+#foda-detail.is-open .foda-detail-main{transition-delay:.33s}
+#foda-detail.is-open .foda-detail-main article:first-child{transition-delay:.41s}
+#foda-detail.is-open .foda-detail-main article:last-child{transition-delay:.52s}
+#foda-detail.is-open .foda-detail-footer{transition-delay:.53s}
+#foda-detail.is-switching .foda-detail-heading,#foda-detail.is-switching .foda-detail-evidence{animation:foda-detail-swap .43s cubic-bezier(.16,1,.3,1) both}
+@keyframes foda-detail-swap{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ #s03 .foda-letter{font-size:min(43cqh,41cqw)}
+ #foda-detail .foda-detail-main{flex:1;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:24px;padding-block:22px;min-height:auto}
+ #foda-detail #foda-detail-title{font-size:clamp(43px,11vw,80px);margin:0 0 12px}
+ #foda-detail .foda-detail-summary{font-size:clamp(23px,4.4vw,36px)}
+ #foda-detail .foda-detail-evidence{gap:18px;width:100%}
+ #foda-detail .foda-detail-evidence p{font-size:clamp(15px,3.4vw,20px);max-width:none}
+ #foda-detail .foda-detail-header,#foda-detail .foda-detail-footer{padding:12px 0;margin-inline:20px}
+ #foda-detail .foda-detail-footer{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ #foda-detail .foda-detail-footer p{font-size:12px}
+ #foda-detail .foda-detail-nav{margin-left:auto}
+ #foda-detail .foda-watermark{font-size:min(95vh,125vw)}
+ #foda-detail .foda-back span{width:28px;height:28px;font-size:13px}
+}
+@media(max-height:580px) and (min-width:851px){
+ #foda-detail .foda-detail-header,#foda-detail .foda-detail-footer{padding:10px 0}
+ #foda-detail .foda-detail-main{padding-block:14px;gap:24px}
+ #foda-detail #foda-detail-title{font-size:clamp(40px,8vw,72px)}
+ #foda-detail .foda-detail-summary{font-size:24px}
+ #foda-detail .foda-detail-evidence p{font-size:16px}
+ #foda-detail .foda-detail-evidence{gap:10px}
+ #foda-detail .foda-detail-evidence article{padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){#s03 .foda-tile,#s03 .foda-letter,#foda-detail .foda-detail-surface,#foda-detail .foda-detail-main,#foda-detail .foda-detail-header,#foda-detail .foda-detail-footer,#foda-detail .foda-detail-main article{transition:none!important;animation:none!important}}
