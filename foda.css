@@ -117,7 +117,7 @@ html:has(#foda-detail[open]),body:has(#foda-detail[open]){overflow:hidden;oversc
 #foda-detail .foda-photo-f img{object-position:50% 32%;filter:saturate(.76)}
 #foda-detail .foda-photo-o .foda-photo-frame{border-radius:0 56px 0 0}
 #foda-detail .foda-photo-o img{object-position:50% 42%;filter:saturate(.87);mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%)}
-#foda-detail .foda-photo-d img{object-position:50% 15%;filter:saturate(.62);mask-image:radial-gradient(ellipse at 50% 42%,#000 35%,#000 60%,transparent 100%)}
+#foda-detail .foda-photo-d img{object-position:50% 2%;filter:saturate(.62);mask-image:radial-gradient(ellipse at 50% 42%,#000 35%,#000 60%,transparent 100%)}
 #foda-detail .foda-photo-a img{object-position:50% 44%;filter:saturate(.77);mask-image:linear-gradient(0deg,transparent 0%,#000 19%,#000 95%)}
 #foda-detail .foda-photo-a .foda-photo-frame{border-top:1px solid var(--tile-line)}
 #foda-detail .foda-detail-evidence{gap:clamp(14px,3vh,34px)}
