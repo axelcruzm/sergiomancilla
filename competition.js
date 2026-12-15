@@ -7,7 +7,7 @@ const fmt=(n,d=1)=>Number(n).toLocaleString('es-MX',{minimumFractionDigits:d,max
 const pct=n=>fmt(n)+'%';
 const fmtCount=n=>n===null?'Sin cuenta':n>=1000000?fmt(n/1000000,n%1000000===0?0:1)+' M':n>=1000&&n%1000===0?fmt(n/1000,0)+' mil':fmt(n,0);
 const full=n=>n===null?'Sin cuenta':fmt(n,0);
-const names=['Panorama electoral','Perfiles y careos','Movimiento Ciudadano','Redes sociales','Fuentes y metodología'];
+const names=['Panorama electoral','Competencia, perfiles y careos','Movimiento Ciudadano','Redes sociales','Fuentes y metodología'];
 const short=['Panorama','Perfiles','MC','RRSS','Fuentes'];
 const labels=['Preferencia por partido','Escenarios de candidatura','Panorama interno de MC','Presencia digital','Evidencia y metodología'];
 const P={
@@ -74,7 +74,7 @@ function panorama(){
 }
 function perfiles(){
  let opts=controls('profile',[['careo','Con alianzas'],['sin','Sin alianzas'],['direct','Preferencia por persona'],['party','Internas por partido'],['imagen','Imagen y aprobación'],['pregon','El Pregón MX']]);
- let hdr=header('Perfiles y careos','Comparaciones entre posibles candidaturas y escenarios documentados');
+ let hdr=header('Competencia, perfiles y careos','Comparaciones entre posibles candidaturas y escenarios documentados');
  if(state.profile==='careo'){
   let start=0;const gradient=careo.map(r=>{const a=start;start+=r.v;return r.color+' '+a+'% '+start+'%'}).join(',');
   return hdr+opts+'<div class="comp-content comp-grid-careo"><div class="comp-person-stack">'+portraitCard('isaac',47.3,'Morena–PT–PVEM')+portraitCard('ru',21.6,'PAN–PRI')+portraitCard('sergio',11.9,'Movimiento Ciudadano')+'</div><section class="comp-panel comp-careo-chart"><div class="comp-panel-title">DATO.MX · Escenario 2 con alianzas</div><div class="comp-donut-area"><div class="comp-donut" style="--gradient:conic-gradient('+gradient+')" role="img" aria-label="Total de respuestas, 100 por ciento"><div><b>100%</b><small>respuestas</small></div></div><div class="comp-donut-legend">'+careo.map(r=>'<div><i style="--color:'+r.color+'"></i><span>'+r.name+'</span><b>'+pct(r.v)+'</b></div>').join('')+'</div></div>'+note('Careo hipotético, no candidaturas confirmadas. Incluye las respuestas sin preferencia.')+'</section></div>'+sourceLine('Investigación PM, p. 17 · DATO.MX, noviembre 2026');
