@@ -8,6 +8,7 @@ const data={
  D:{title:'Debilidad',summary:'Un apellido compartido.',description:'Su padre fue alcalde. Falta medir qué actuaciones atribuye hoy la ciudadanía a Sergio hijo.',actionLabel:'Cómo atenderla',action:'Separar las trayectorias del padre y del hijo. Identificar en cada caso el nombre completo, cargo, fecha y documento que permite comprobar la actuación de cada persona.'},
  A:{title:'Amenaza',summary:'Una conversación ocupada.',description:'Montoya comunica obras, Ru visibiliza denuncias y el paso del PRI a MC exige una explicación de Sergio.',actionLabel:'Cómo abordarla',action:'Aclarar el cambio de partido con el propio testimonio de Sergio. Contrastar las afirmaciones sobre todos los perfiles con datos y fuentes, evitando atribuciones o comparaciones sin evidencia.'}
 };
+const production={"F":{"duration":"1 min c/u","copy":"Elección federal (2009), elección local (2012), impacto federal (2009) e impacto local (2012). Imágenes que documenten los casos.","request":"Fecha, cargo, actuaciones y documentación de respaldo (solicitar a SM)."},"O":{"duration":"1 min o menos c/u","copy":"Grabar testimonios de vecinos sobre resultados y cambios documentados. Generar imágenes de esos casos."},"D":{"duration":"","copy":"«Qué hizo mi padre y cómo ahora yo lo honro». Distinguir las actuaciones de Mancilla Guzmán y Mancilla Zayas."},"A":{"duration":"","copy":"Un video por tema: Montoya, Ru Abogado, PRI y Movimiento Ciudadano. Explicación directa de Sergio sobre su trayectoria y el cambio de partido, con hechos y opiniones claramente diferenciados."}};
 const tiles=[...grid.querySelectorAll('[data-foda]')],nav=[...modal.querySelectorAll('[data-foda-detail]')];
 let active='F',opener=null,closing=false,timer=0,swapTimer=0;
 const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,6 +26,11 @@ function fill(key){
  modal.querySelector('.foda-description').textContent=d.description;
  modal.querySelector('.foda-action-label').textContent=d.actionLabel;
  modal.querySelector('.foda-action').textContent=d.action;
+ const p=production[key];
+ const duration=modal.querySelector('.foda-production-duration');duration.textContent=p.duration;duration.hidden=!p.duration;
+ modal.querySelector('.foda-production-copy').textContent=p.copy;
+ const request=modal.querySelector('.foda-production-request');request.textContent=p.request||'';request.hidden=!p.request;
+ modal.querySelector('.foda-detail-main').scrollTop=0;
  modal.querySelectorAll('[data-foda-photo]').forEach(figure=>{figure.hidden=figure.dataset.fodaPhoto!==key;});
  nav.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fodaDetail===key)));
 }
