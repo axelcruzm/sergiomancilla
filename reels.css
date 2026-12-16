@@ -46,3 +46,8 @@
  #s04 .reels-copy{overflow:visible}
 }
 @media(prefers-reduced-motion:reduce){#s04.active .reels-heading,#s04.active .reels-card{animation:none!important}}
+
+/* Keep draft text readable against the light cards, overriding the dark deck theme. */
+#s04 .reels-card blockquote p{color:#1c2922;font-size:inherit;line-height:inherit}
+@media(min-width:851px) and (min-height:761px){#s04 .reels-card-head{min-height:clamp(144px,21.8cqh,215px)}}
+@media(min-width:851px) and (max-height:760px){#s04 .reels-card-head{min-height:clamp(110px,22cqh,154px)}}
