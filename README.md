@@ -1,20 +1,12 @@
-# Caminando Naucalpan · V02
+# Caminando Naucalpan
 
-Reconstrucción visual a partir de las diez capturas de referencia del 7 de diciembre de 2026. Se reproduce la estructura y los textos visibles, no el código original de Work.
+Presentación web de TOM para Sergio Mancilla Zayas. Versión del 16 de diciembre de 2026.
 
-## Editar
-- `index.html`: contenido y orden de las diez pantallas.
-- `styles.css`: paleta, tipografías, composición y responsive.
-- `app.js`: navegación, pantalla completa, índice, ventanas, datos ilustrativos y acuerdos locales.
-- `content.js`: archivo legado de V01, ya no se utiliza.
+Abre index.html y usa el índice o las flechas del teclado para navegar. Escape cierra los diálogos. Los enlaces directos van de #01 a #10.
 
-## Activos pendientes
-Las cuatro imágenes `*-preview.webp` son recortes provisionales de baja resolución de las capturas del usuario. Sustituir por fotografías y póster originales. No son fotografías completas ni un reel reproducible. El logo es una aproximación tipográfica. Anton y DM Sans se solicitan a Google Fonts, con fuentes de sistema como alternativa.
-- `assets/video/torres-satelite.mp4`: incorporar el reel original.
-- `assets/docs/trayectoria-y-familia.pdf`, `pozo-artesanos.pdf`, `patrimonio-naucalpan.pdf`: incorporar documentos originales.
-- Completar pop-ups, guiones, fuentes exactas, datos de 28 días y tablero ampliado a partir de los materiales de Work.
-- Las cifras, declaraciones y fechas electorales se transcribieron de las capturas y no fueron verificadas. No se debe interpretar el contenido de los pop-ups como documentación acreditada.
-- El buscador es una demostración local, sin IA ni RAG.
+- Los guiones de la pantalla 04 son propuestas de trabajo.
+- La consulta de la pantalla 06 recupera fragmentos locales de evidence.js. Al actualizar un PDF de documentos/, revisa también sus fragmentos, páginas y referencias.
+- La pantalla 07 usa cifras simuladas. Las fotografías del Pozo Artesanos y el Cerro de Moctezuma proceden del Ayuntamiento de Naucalpan y POSTA, respectivamente.
+- La pantalla 10 regresa a la portada sin registrar votos.
 
-## Pruebas y producción
-Sitio estático, sin compilación. Descargar el ZIP desde GitHub y servir la carpeta (por ejemplo, `python -m http.server 8000`). Todas las rutas a recursos del proyecto son relativas. El repositorio y GitHub Pages son públicos; noindex no equivale a autenticación. No publicar en TOM hasta la aprobación del cliente y la revisión de accesos y fuentes. 
+El sitio es estático. Las fuentes tipográficas incluyen sus licencias. Las referencias externas requieren conexión a internet.
