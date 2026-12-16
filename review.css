@@ -1,0 +1,11 @@
+button:focus-visible,a:focus-visible{outline:3px solid #fa6c2f;outline-offset:3px}
+[data-period]:disabled{opacity:.58;cursor:default}
+@media(max-width:850px){
+ body:not(.on-cover) #deck .slide.active:not(.cover-v4){display:block;overflow:auto;overscroll-behavior:contain}
+ body:not(.on-cover) #deck .slide.active:not(.cover-v4)>.wrap{transform:none!important;height:auto;min-height:0;padding-block:24px;width:92%;max-width:100%}
+ #deck .slide.active:not(.cover-v4) .lead{font-size:1rem;line-height:1.4}
+ #deck #s10 .hero-media{opacity:.25}
+ #deck .slide.active:not(.cover-v4) h2{overflow-wrap:anywhere}
+ #s03 .foda-grid{min-height:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
